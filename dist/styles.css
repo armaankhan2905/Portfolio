@@ -146,7 +146,7 @@ mark { background: #ffe567; color: inherit; padding: 0 .29em .06em; border-radiu
 .primary { color: #031c2e; background: var(--blue); }
 .secondary { color: white; background: #09261c; }
 /* Résumé printer: a beige 90s printer in the ArmaanOS style; PRINT feeds the page out on tractor-feed paper. */
-.printer { width: min(100%,640px); margin: 52px auto 0; }
+.printer { width: min(100%,840px); margin: 52px auto 0; }
 .js .printer:not(.is-open) .printer-body { cursor: pointer; }
 .printer-body { position: relative; z-index: 2; padding: 22px 24px 30px; border: 2px solid #f6f2e6; border-bottom-color: #a59d86; border-radius: 14px 14px 6px 6px; background: linear-gradient(180deg,#e6e0cf,#cfc8b3); box-shadow: 0 14px 30px #00271ba0; color: #2b2b2b; font-family: var(--mono); }
 .printer-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
