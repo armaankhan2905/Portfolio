@@ -258,23 +258,29 @@ showTime();
 setInterval(showTime, 1000);
 
 
-const resumeScroll = $('#resume-scroll');
-const scrollToggle = $('#scroll-toggle');
-const scrollImage = resumeScroll.querySelector('img');
-function setScroll(open) {
-  resumeScroll.classList.toggle('is-open', open);
-  scrollToggle.setAttribute('aria-expanded', String(open));
-  scrollToggle.firstElementChild.textContent = open ? 'Roll it back up ↑' : 'Click to unroll ↓';
-  if (!open) resumeScroll.scrollIntoView({ block: 'center', behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+// Résumé envelope: the sheet peeks 70px out of the envelope and slides out to its full height when the seal is broken.
+const envelope = $('#resume-envelope');
+const envelopeToggle = $('#envelope-toggle');
+const resumeSheet = $('#resume-paper');
+const peekHeight = '70px';
+function setEnvelope(open) {
+  envelope.classList.toggle('is-open', open);
+  envelopeToggle.setAttribute('aria-expanded', String(open));
+  envelopeToggle.querySelector('.env-hint').textContent = open ? 'Tuck it back in ↑' : 'Break the seal to read ↓';
+  // Animate between fixed heights, then let the open sheet follow its image when the window resizes.
+  resumeSheet.style.height = resumeSheet.offsetHeight + 'px';
+  void resumeSheet.offsetHeight;
+  resumeSheet.style.height = open ? resumeSheet.scrollHeight + 'px' : peekHeight;
+  if (reducedMotion.matches) resumeSheet.style.height = open ? 'auto' : peekHeight;
+  if (!open) envelope.scrollIntoView({ block: 'center', behavior: reducedMotion.matches ? 'auto' : 'smooth' });
 }
-// Start loading the résumé image as soon as someone shows interest, so it is ready when the paper unrolls.
-const preloadResume = () => { scrollImage.loading = 'eager'; };
-resumeScroll.addEventListener('pointerenter', preloadResume, { once: true });
-scrollToggle.addEventListener('focus', preloadResume, { once: true });
-scrollToggle.addEventListener('click', event => {
-  event.stopPropagation();
-  setScroll(!resumeScroll.classList.contains('is-open'));
+resumeSheet.addEventListener('transitionend', event => {
+  if (event.propertyName === 'height' && envelope.classList.contains('is-open')) resumeSheet.style.height = 'auto';
 });
-resumeScroll.addEventListener('click', () => {
-  if (!resumeScroll.classList.contains('is-open')) setScroll(true);
+envelopeToggle.addEventListener('click', event => {
+  event.stopPropagation();
+  setEnvelope(!envelope.classList.contains('is-open'));
+});
+envelope.addEventListener('click', () => {
+  if (!envelope.classList.contains('is-open')) setEnvelope(true);
 });

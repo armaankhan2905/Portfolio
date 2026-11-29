@@ -66,19 +66,24 @@
 
       <section class="resume" aria-labelledby="resume-heading">
         <div class="resume-header">
-          <div><p class="hand-label">Curriculum Vitae</p><h2 id="resume-heading">Resume</h2><p>Unroll the scroll to read it, or view and download the PDF.</p></div>
-          <div class="actions">
-            <a class="button primary" href="assets/Armaan_Khan_Resume.pdf" target="_blank" rel="noopener">Open PDF ↗</a>
-            <a class="button secondary" href="assets/Armaan_Khan_Resume.pdf" download>Download</a>
-          </div>
+          <div><p class="hand-label">Curriculum Vitae</p><h2 id="resume-heading">Resume</h2><p>Sealed and ready to send. Break the seal to read it.</p></div>
         </div>
-        <div class="scroll" id="resume-scroll">
-          <div class="scroll-rod scroll-rod-top" aria-hidden="true"><span class="scroll-roll"></span></div>
-          <div class="scroll-paper" id="resume-paper">
-            <figure class="scroll-sheet"><img src="assets/resume.png" alt="Armaan Khan’s one-page résumé: education, technical skills, projects, certifications and achievements." width="935" height="1210" loading="lazy"></figure>
-          </div>
-          <div class="scroll-rod scroll-rod-bottom" aria-hidden="true"><span class="scroll-roll"></span></div>
-          <button class="scroll-toggle" id="scroll-toggle" type="button" aria-expanded="false" aria-controls="resume-paper"><span class="scroll-tag">Click to unroll ↓</span></button>
+        <div class="envelope" id="resume-envelope">
+          <div class="env-back" aria-hidden="true"></div>
+          <div class="env-flap" aria-hidden="true"></div>
+          <span class="wax" aria-hidden="true">AK</span>
+          <div class="env-paper"><div class="env-sheet" id="resume-paper"><img src="assets/resume.png" alt="Armaan Khan’s one-page résumé: education, technical skills, projects, certifications and achievements." width="935" height="1210"></div></div>
+          <div class="env-front" aria-hidden="true"></div>
+          <button class="env-label" id="envelope-toggle" type="button" aria-expanded="false" aria-controls="resume-paper">
+            <small>To: Recruiters &amp; Hiring Teams</small>
+            <b>Résumé · Armaan Khan</b>
+            <span>BE CSE (AI/ML) · Chitkara University</span>
+            <em class="env-hint">Break the seal to read ↓</em>
+          </button>
+        </div>
+        <div class="resume-actions">
+          <a class="sticky-link" href="assets/Armaan_Khan_Resume.pdf" target="_blank" rel="noopener" style="--n:#fff7bf;--t:-3deg">Open PDF ↗</a>
+          <a class="sticky-link" href="assets/Armaan_Khan_Resume.pdf" download style="--n:#dbeafe;--t:2deg">Download ↓</a>
         </div>
       </section>
     </div>
