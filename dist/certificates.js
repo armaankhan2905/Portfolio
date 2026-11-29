@@ -42,7 +42,7 @@ export const certificates = [
     image: 'assets/certificates/graviton-2026.webp',
   },
   {
-    title: 'NexHack 2.0 (Online Round)',
+    title: 'NexHack 2.0',
     issuer: 'NexVerse IITM, Janakpuri',
     kind: 'Hackathon',
     date: '5 Sep 2026',

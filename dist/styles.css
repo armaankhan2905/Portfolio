@@ -350,6 +350,11 @@ html:not(.js) .scroll-toggle { display: none; }
 .line-wall { padding: 34px 26px 44px; border-radius: 18px; background: #002a1f66; border: 1px dashed #b9f3ce40; }
 .line-wall .line { margin-top: 0; }
 .line-wall .line + .line { margin-top: 56px; }
+.line-group + .line-group { margin-top: 64px; padding-top: 34px; border-top: 2px dashed #b9f3ce40; }
+.line-label { position: relative; display: inline-flex; align-items: center; gap: 10px; margin: 0 0 40px 4px; padding: 6px 18px 5px; background: var(--paper); color: var(--ink); font: 700 26px/1.2 var(--hand); letter-spacing: 0; rotate: -1.5deg; box-shadow: 2px 6px 12px #00271b80; }
+.line-label::before { content: ""; position: absolute; left: 50%; top: -12px; translate: -50% 0; width: 70px; height: 22px; rotate: 3deg; background: linear-gradient(178deg,#e8d574c7,#fff2a9 80%); }
+.line-group:nth-child(2) .line-label { background: #dbeafe; rotate: 1.2deg; }
+.line-count { min-width: 26px; padding: 0 7px; border-radius: 20px; background: #11182716; font: 700 .8rem/1.6 var(--mono); text-align: center; }
 
 .cert-dialog { width: min(940px,calc(100% - 24px)); max-height: 92dvh; padding: 0; border: 0; background: transparent; color: var(--ink); overflow: visible; }
 .cert-dialog::backdrop { background: #021612cc; backdrop-filter: blur(4px); }
@@ -388,6 +393,8 @@ html:not(.js) .scroll-toggle { display: none; }
   .hanger .tag { font-size: 17px; }
   .line-wall { padding: 26px 12px 32px; }
   .line-wall .line + .line { margin-top: 30px; }
+  .line-group + .line-group { margin-top: 40px; padding-top: 26px; }
+  .line-label { font-size: 22px; margin-bottom: 26px; }
   .hand-title { font-size: 36px; }
   #certificates-view { padding: 39px 0 90px; }
 }

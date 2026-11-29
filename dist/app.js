@@ -130,9 +130,22 @@ $('#certificate-line').replaceWith(clothesline(certificates.slice(0, homeCount),
 $('#certificate-count').textContent = certificates.length;
 $('#certificate-total').textContent = certificates.length;
 $('#open-certificates').hidden = certificates.length <= homeCount;
-const perLine = Math.ceil(certificates.length / Math.ceil(certificates.length / 4));
-for (let start = 0; start < certificates.length; start += perLine) {
-  $('#certificate-wall').append(clothesline(certificates.slice(start, start + perLine), 22));
+// The full view hangs each group on its own lines under a taped label: hackathons first, then certifications and courses.
+const certificateGroups = [
+  { label: 'Hackathons', items: certificates.filter(certificate => certificate.kind === 'Hackathon') },
+  { label: 'Certifications & Courses', items: certificates.filter(certificate => certificate.kind !== 'Hackathon') },
+];
+for (const { label, items } of certificateGroups) {
+  if (!items.length) continue;
+  const group = element('section', '', 'line-group');
+  const heading = element('h2', label, 'line-label');
+  heading.append(element('span', String(items.length), 'line-count'));
+  group.append(heading);
+  const perLine = Math.ceil(items.length / Math.ceil(items.length / 4));
+  for (let start = 0; start < items.length; start += perLine) {
+    group.append(clothesline(items.slice(start, start + perLine), 22));
+  }
+  $('#certificate-wall').append(group);
 }
 
 screenChange();
