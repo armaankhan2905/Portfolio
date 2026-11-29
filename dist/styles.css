@@ -145,32 +145,31 @@ mark { background: #ffe567; color: inherit; padding: 0 .29em .06em; border-radiu
 .button:hover { filter: brightness(1.12); }
 .primary { color: #031c2e; background: var(--blue); }
 .secondary { color: white; background: #09261c; }
-/* Résumé envelope: sealed with wax; clicking breaks the seal, the flap folds back and the page slides out. */
-.envelope { --flap: 150px; position: relative; isolation: isolate; width: min(100%,680px); margin: 52px auto 0; transition: margin-top .6s ease; }
-.js .envelope:not(.is-open) { cursor: pointer; }
-/* The opened flap points up, so make room for it above the envelope. */
-.envelope.is-open { margin-top: calc(52px + var(--flap)); }
-.env-back { position: absolute; inset: 0; border-radius: 6px; background: #b88c52; }
-.env-flap { position: relative; z-index: 3; height: var(--flap); margin-bottom: calc(var(--flap) * -1); transform-origin: top center; clip-path: polygon(0 0,100% 0,50% 100%); background: linear-gradient(180deg,#d9b37a,#c79c5f); transition: transform .6s ease .1s, z-index 0s .4s; }
-.envelope.is-open .env-flap { transform: rotateX(180deg); z-index: 0; transition: transform .6s ease, z-index 0s .3s; }
-.wax { position: absolute; z-index: 4; left: 50%; top: 120px; translate: -50% 0; display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: radial-gradient(circle at 35% 30%,#f07a6c,#b72e23 55%,#7d1a12); color: #ffd9d2; font: 700 22px/1 var(--script); box-shadow: 0 4px 8px #0006; transition: opacity .3s, scale .3s; }
-.envelope.is-open .wax { opacity: 0; scale: .6; }
-.env-paper { position: relative; z-index: 1; margin-inline: 22px; padding-top: 10px; }
-.env-sheet { height: 70px; overflow: hidden; background: #fff; box-shadow: 0 -2px 8px #0003; transition: height 1.1s cubic-bezier(.65,0,.25,1); }
-.env-sheet img { display: block; width: 100%; height: auto; padding: 14px; }
-html:not(.js) .env-sheet { height: auto; }
-.env-front { position: relative; z-index: 2; height: 300px; margin-top: -60px; border-radius: 0 0 6px 6px; clip-path: polygon(0 0,50% 42%,100% 0,100% 100%,0 100%); background: radial-gradient(ellipse at 30% 30%,#e7c58e,transparent 60%), linear-gradient(170deg,#dcb57a,#c99b5c); }
-.envelope::after { content: ""; position: absolute; z-index: -1; inset: 60px 0 0; border-radius: 6px; box-shadow: 0 16px 30px #00271b90; }
-.env-label { position: absolute; z-index: 3; left: 50%; bottom: 34px; translate: -50% 0; width: min(78%,360px); display: grid; gap: 1px; padding: 12px 18px 10px; border: 0; text-align: left; color: var(--ink); rotate: -1deg; box-shadow: 1px 3px 6px #0003; background: #fffdf6 repeating-linear-gradient(0deg,transparent 0 25px,#7ba7d950 25px 26px) 0 12px; transition: rotate .2s; }
-.env-label:hover { rotate: 0deg; }
-.env-label small { font: 700 .68rem/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #6b4a1e; }
-.env-label b { font: 700 26px/1.15 var(--script); }
-.env-label span { font: 700 19px/1.2 var(--script); color: #3d4a5c; }
-.env-hint { justify-self: end; margin-top: 4px; font: 700 .78rem/1.3 Inter, sans-serif; font-style: normal; color: #0b6f9e; }
-html:not(.js) .env-hint { display: none; }
-.resume-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
-.sticky-link { display: inline-flex; align-items: center; gap: 8px; border-radius: 3px; padding: 9px 18px 8px; background: var(--n); color: var(--ink); font: 700 20px/1.2 var(--hand); text-decoration: none; rotate: var(--t); box-shadow: 2px 6px 12px #00271b80; transition: rotate .2s, translate .2s; }
-.sticky-link:hover, .sticky-link:focus-visible { rotate: 0deg; translate: 0 -3px; }
+/* Résumé printer: a beige 90s printer in the ArmaanOS style; PRINT feeds the page out on tractor-feed paper. */
+.printer { width: min(100%,640px); margin: 52px auto 0; }
+.js .printer:not(.is-open) .printer-body { cursor: pointer; }
+.printer-body { position: relative; z-index: 2; padding: 22px 24px 30px; border: 2px solid #f6f2e6; border-bottom-color: #a59d86; border-radius: 14px 14px 6px 6px; background: linear-gradient(180deg,#e6e0cf,#cfc8b3); box-shadow: 0 14px 30px #00271ba0; color: #2b2b2b; font-family: var(--mono); }
+.printer-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+.printer-files { justify-content: flex-end; gap: 8px; margin-top: 12px; }
+.printer-brand { font: 800 .85rem/1 var(--mono); letter-spacing: .12em; color: #575245; }
+.printer-brand b { color: navy; }
+.printer-lcd { min-width: 210px; padding: 4px 10px; border: 2px inset #e8e3d3; background: #9fb98a; color: #1e2f17; font: 700 .74rem/1.3 var(--mono); box-shadow: inset 0 0 6px #0004; }
+.printer-controls { display: flex; align-items: center; gap: 8px; }
+.printer-led { width: 10px; height: 10px; border-radius: 50%; background: #3a5d34; box-shadow: inset 0 1px 2px #0006; transition: background .2s, box-shadow .2s; }
+.printer.is-open .printer-led { background: #5cff7a; box-shadow: 0 0 8px #5cff7a; }
+.printer .bevel { padding: 4px 12px; font-size: .78rem; text-decoration: none; }
+.printer-slot { height: 14px; margin-top: 20px; border-radius: 7px; background: #1d1d1d; box-shadow: inset 0 3px 4px #000; }
+.printer-paper { position: relative; z-index: 1; height: 0; overflow: hidden; margin: -10px 34px 0; transition: height 1.4s cubic-bezier(.65,0,.25,1); }
+html:not(.js) .printer-paper { height: auto; }
+.printer-feed { position: relative; padding: 16px 34px 20px; box-shadow: 0 8px 18px #0005;
+  background: radial-gradient(circle,#0b3d2c 0 4px,transparent 4.5px) 0 6px / 18px 22px repeat-y, radial-gradient(circle,#0b3d2c 0 4px,transparent 4.5px) 100% 6px / 18px 22px repeat-y, repeating-linear-gradient(0deg,#dfeee2 0 18px,#fffef8 18px 36px); }
+.printer-feed::before, .printer-feed::after { content: ""; position: absolute; top: 0; bottom: 0; border-left: 2px dashed #b9c4b8; }
+.printer-feed::before { left: 22px; }
+.printer-feed::after { right: 22px; }
+.printer-feed img { position: relative; z-index: 1; display: block; width: 100%; height: auto; background: #fff; }
+.printer-tear { margin-top: 10px; text-align: center; font: 700 18px/1.2 var(--script); color: #e9fff4; opacity: 0; transition: opacity .4s; }
+.printer.is-open .printer-tear { opacity: 1; transition-delay: 1.2s; }
+html:not(.js) .printer-tear { opacity: 1; }
 .footer { min-height: 76px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 20px; align-items: end; padding-bottom: 20px; font-size: .84rem; color: #afe8ca; }
 
 #projects-view { padding: 62px 0 182px; }
@@ -275,15 +274,14 @@ html:not(.js) .env-hint { display: none; }
   .project-title { font-size: 2.15rem; }
   .pill { grid-area: auto; justify-self: start; padding: 7px 11px; margin: 0 0 12px; font-size: .83rem; }
   .resume { padding-bottom: 100px; }
-  .envelope { --flap: 100px; margin-top: 40px; }
-  .envelope.is-open { margin-top: calc(40px + var(--flap)); }
-  .wax { top: 70px; width: 48px; height: 48px; font-size: 18px; }
-  .env-front { height: 245px; }
-  .env-paper { margin-inline: 10px; }
-  .env-sheet img { padding: 8px; }
-  .env-label { bottom: 22px; width: 86%; padding: 10px 14px 8px; }
-  .env-label b { font-size: 22px; }
-  .env-label span { font-size: 17px; }
+  .printer { margin-top: 40px; }
+  .printer-body { padding: 16px 14px 24px; }
+  .printer-lcd { min-width: 0; flex: 1 1 100%; order: 3; }
+  .printer-files { justify-content: flex-start; }
+  .printer-paper { margin-inline: 12px; }
+  .printer-feed { padding: 10px 26px 14px; }
+  .printer-feed::before { left: 18px; }
+  .printer-feed::after { right: 18px; }
   #projects-view { padding: 39px 0 90px; }
   .desktop-heading { flex-wrap: wrap; margin-bottom: 18px; }
   .workstation { font-size: .63rem; }

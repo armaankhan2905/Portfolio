@@ -258,29 +258,47 @@ showTime();
 setInterval(showTime, 1000);
 
 
-// Résumé envelope: the sheet peeks 70px out of the envelope and slides out to its full height when the seal is broken.
-const envelope = $('#resume-envelope');
-const envelopeToggle = $('#envelope-toggle');
+// Résumé printer: PRINT feeds the page out of the slot while the screen counts up; CLEAR pulls it back in.
+const printer = $('#resume-printer');
+const printToggle = $('#print-toggle');
+const printerLcd = $('#printer-lcd');
 const resumeSheet = $('#resume-paper');
-const peekHeight = '70px';
-function setEnvelope(open) {
-  envelope.classList.toggle('is-open', open);
-  envelopeToggle.setAttribute('aria-expanded', String(open));
-  envelopeToggle.querySelector('.env-hint').textContent = open ? 'Tuck it back in ↑' : 'Break the seal to read ↓';
-  // Animate between fixed heights, then let the open sheet follow its image when the window resizes.
+const resumeImage = resumeSheet.querySelector('img');
+let printProgress;
+function setPrinter(open) {
+  printer.classList.toggle('is-open', open);
+  printToggle.setAttribute('aria-expanded', String(open));
+  printToggle.textContent = open ? '✕ CLEAR' : '🖨 PRINT';
+  clearInterval(printProgress);
+  if (open && !reducedMotion.matches) {
+    let percent = 0;
+    printerLcd.textContent = 'PRINTING… 0%';
+    printProgress = setInterval(() => {
+      percent = Math.min(100, percent + 5);
+      printerLcd.textContent = percent < 100 ? `PRINTING… ${percent}%` : 'DONE · 1 PAGE';
+      if (percent >= 100) clearInterval(printProgress);
+    }, 65);
+  } else {
+    printerLcd.textContent = open ? 'DONE · 1 PAGE' : 'READY · RESUME.PDF';
+  }
+  // Animate between fixed heights, then let the printed page follow its image when the window resizes.
   resumeSheet.style.height = resumeSheet.offsetHeight + 'px';
   void resumeSheet.offsetHeight;
-  resumeSheet.style.height = open ? resumeSheet.scrollHeight + 'px' : peekHeight;
-  if (reducedMotion.matches) resumeSheet.style.height = open ? 'auto' : peekHeight;
-  if (!open) envelope.scrollIntoView({ block: 'center', behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+  resumeSheet.style.height = open ? resumeSheet.scrollHeight + 'px' : '0px';
+  if (reducedMotion.matches) resumeSheet.style.height = open ? 'auto' : '0px';
+  if (!open) printer.scrollIntoView({ block: 'center', behavior: reducedMotion.matches ? 'auto' : 'smooth' });
 }
 resumeSheet.addEventListener('transitionend', event => {
-  if (event.propertyName === 'height' && envelope.classList.contains('is-open')) resumeSheet.style.height = 'auto';
+  if (event.propertyName === 'height' && printer.classList.contains('is-open')) resumeSheet.style.height = 'auto';
 });
-envelopeToggle.addEventListener('click', event => {
+// The page is hidden until printed, so start loading it as soon as someone heads for the printer.
+const preloadResume = () => { resumeImage.loading = 'eager'; };
+printer.addEventListener('pointerenter', preloadResume, { once: true });
+printToggle.addEventListener('focus', preloadResume, { once: true });
+printToggle.addEventListener('click', event => {
   event.stopPropagation();
-  setEnvelope(!envelope.classList.contains('is-open'));
+  setPrinter(!printer.classList.contains('is-open'));
 });
-envelope.addEventListener('click', () => {
-  if (!envelope.classList.contains('is-open')) setEnvelope(true);
+$('.printer-body').addEventListener('click', event => {
+  if (!event.target.closest('a, button') && !printer.classList.contains('is-open')) setPrinter(true);
 });

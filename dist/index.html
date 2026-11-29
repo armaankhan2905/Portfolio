@@ -66,24 +66,25 @@
 
       <section class="resume" aria-labelledby="resume-heading">
         <div class="resume-header">
-          <div><p class="hand-label">Curriculum Vitae</p><h2 id="resume-heading">Resume</h2><p>Sealed and ready to send. Break the seal to read it.</p></div>
+          <div><p class="hand-label">Curriculum Vitae</p><h2 id="resume-heading">Resume</h2><p>Hit PRINT to feed out a copy.</p></div>
         </div>
-        <div class="envelope" id="resume-envelope">
-          <div class="env-back" aria-hidden="true"></div>
-          <div class="env-flap" aria-hidden="true"></div>
-          <span class="wax" aria-hidden="true">AK</span>
-          <div class="env-paper"><div class="env-sheet" id="resume-paper"><img src="assets/resume.png" alt="Armaan Khan’s one-page résumé: education, technical skills, projects, certifications and achievements." width="935" height="1210"></div></div>
-          <div class="env-front" aria-hidden="true"></div>
-          <button class="env-label" id="envelope-toggle" type="button" aria-expanded="false" aria-controls="resume-paper">
-            <small>To: Recruiters &amp; Hiring Teams</small>
-            <b>Résumé · Armaan Khan</b>
-            <span>BE CSE (AI/ML) · Chitkara University</span>
-            <em class="env-hint">Break the seal to read ↓</em>
-          </button>
-        </div>
-        <div class="resume-actions">
-          <a class="sticky-link" href="assets/Armaan_Khan_Resume.pdf" target="_blank" rel="noopener" style="--n:#fff7bf;--t:-3deg">Open PDF ↗</a>
-          <a class="sticky-link" href="assets/Armaan_Khan_Resume.pdf" download style="--n:#dbeafe;--t:2deg">Download ↓</a>
+        <div class="printer" id="resume-printer">
+          <div class="printer-body">
+            <div class="printer-row">
+              <span class="printer-brand"><b>Armaan</b>Jet 98</span>
+              <span class="printer-lcd" id="printer-lcd" aria-live="polite">READY · RESUME.PDF</span>
+              <span class="printer-controls"><span class="printer-led" aria-hidden="true"></span><button class="bevel" id="print-toggle" type="button" aria-expanded="false" aria-controls="resume-paper">🖨 PRINT</button></span>
+            </div>
+            <div class="printer-row printer-files">
+              <a class="bevel" href="assets/Armaan_Khan_Resume.pdf" target="_blank" rel="noopener">Open PDF ↗</a>
+              <a class="bevel" href="assets/Armaan_Khan_Resume.pdf" download>Save copy ↓</a>
+            </div>
+            <div class="printer-slot" aria-hidden="true"></div>
+          </div>
+          <div class="printer-paper" id="resume-paper">
+            <div class="printer-feed"><img src="assets/resume.png" alt="Armaan Khan’s one-page résumé: education, technical skills, projects, certifications and achievements." width="935" height="1210" loading="lazy"></div>
+          </div>
+          <p class="printer-tear" aria-hidden="true">✂ - - - tear here - - -</p>
         </div>
       </section>
     </div>
