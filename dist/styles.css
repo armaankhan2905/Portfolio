@@ -167,9 +167,6 @@ html:not(.js) .printer-paper { height: auto; }
 .printer-feed::before { left: 22px; }
 .printer-feed::after { right: 22px; }
 .printer-feed img { position: relative; z-index: 1; display: block; width: 100%; height: auto; background: #fff; }
-.printer-tear { margin-top: 10px; text-align: center; font: 700 18px/1.2 var(--script); color: #e9fff4; opacity: 0; transition: opacity .4s; }
-.printer.is-open .printer-tear { opacity: 1; transition-delay: 1.2s; }
-html:not(.js) .printer-tear { opacity: 1; }
 .footer { min-height: 76px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 20px; align-items: end; padding-bottom: 20px; font-size: .84rem; color: #afe8ca; }
 
 #projects-view { padding: 62px 0 182px; }
