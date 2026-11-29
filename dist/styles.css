@@ -356,6 +356,8 @@ html:not(.js) .scroll-toggle { display: none; }
 .cert-dialog[open] { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); gap: 28px; align-items: center; }
 .cert-frame { padding: 20px; background: #fffdf6; border: 16px solid #6e4224; border-image: linear-gradient(135deg,#8a5a33,#5a3418 40%,#9a6a3f 60%,#4d2d14) 1; box-shadow: 0 18px 40px #000a; }
 .cert-frame .cert { box-shadow: none; }
+.cert-frame .cert:has(img) { aspect-ratio: auto; }
+.cert-frame .cert img { height: auto; max-height: 70dvh; object-fit: contain; }
 .cert-tag { position: relative; background: #fff; border-radius: 4px; padding: 34px 22px 22px; rotate: -2deg; box-shadow: 0 16px 34px #0009;
   background-image: linear-gradient(transparent 66px,#e8747799 66px 68px,transparent 68px), repeating-linear-gradient(0deg,transparent 0 29px,#7ba7d955 29px 30px); background-position: 0 0, 0 18px; }
 .cert-tag::before { content: ""; position: absolute; left: 22px; top: 12px; width: 14px; height: 14px; border-radius: 50%; border: 2px solid #9b8b6a; background: #2a4b3f; }

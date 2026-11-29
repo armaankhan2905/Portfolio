@@ -6,13 +6,49 @@
 //   code               exam or course code, e.g. 'AI-900' (optional)
 //   date               e.g. 'Mar 2025' (optional)
 //   credentialId       (optional)
+//   team               hackathon team name (optional)
 //   skills             list of short skill names (optional)
 //   color              accent for the drawn card, peg tag and frame
 //   image              path to a scan or screenshot in assets/certificates/ (optional; a drawn card is shown until added)
 //   pdf                path or URL to the original PDF (optional)
 //   verify             public verification URL (optional)
 export const certificates = [
-  // From LinkedIn › Licenses & certifications, newest first.
+  // Newest first. Hackathon certificates are scans; the rest come from LinkedIn › Licenses & certifications.
+  {
+    title: 'Synapase 3.0',
+    issuer: 'Kalindi College, University of Delhi · Unstop',
+    kind: 'Hackathon',
+    date: 'Nov 2026',
+    team: 'OverCooked Brains',
+    color: '#2f5f9e',
+    image: 'assets/certificates/synapase-3.webp',
+  },
+  {
+    title: 'Build With Bharat 5.0',
+    issuer: 'Codeverse · Unstop',
+    kind: 'Hackathon',
+    date: 'Nov 2026',
+    team: 'Hackstreet Boys',
+    color: '#3a7bd5',
+    image: 'assets/certificates/build-with-bharat-5.webp',
+  },
+  {
+    title: 'Graviton Hackathon 2026',
+    issuer: 'CGC University, Mohali',
+    kind: 'Hackathon',
+    date: '31 Oct – 1 Nov 2026',
+    team: 'The Cupids',
+    color: '#8e4a8a',
+    image: 'assets/certificates/graviton-2026.webp',
+  },
+  {
+    title: 'NexHack 2.0 (Online Round)',
+    issuer: 'NexVerse IITM, Janakpuri',
+    kind: 'Hackathon',
+    date: 'Sep 2026',
+    color: '#7b4fd6',
+    image: 'assets/certificates/nexhack-2.webp',
+  },
   {
     title: 'Azure Data Fundamentals',
     issuer: 'Microsoft',
