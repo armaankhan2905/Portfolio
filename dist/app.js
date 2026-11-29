@@ -1,9 +1,12 @@
 import { categories, projects, projectsIn } from './projects.js';
+import { certificates, homeCount } from './certificates.js';
 import { playHomeMotion, playLaptopMotion, closeLaptop } from './motion.js';
 
 const $ = selector => document.querySelector(selector);
 const home = $('#home-view');
 const desktop = $('#projects-view');
+const certificateView = $('#certificates-view');
+const certificateWindow = $('#certificate-dialog');
 const folders = $('#folders');
 const filters = $('#filters');
 const projectWindow = $('#project-dialog');
@@ -22,22 +25,25 @@ function element(tag, text, className) {
 }
 
 function screenChange() {
-  const showProjects = location.hash === '#projects';
-  if (showProjects === previousPage) return;
+  const page = location.hash === '#projects' ? 'projects'
+    : location.hash === '#certificates' && certificates.length > homeCount ? 'certificates' : 'home';
+  if (page === previousPage) return;
+  const leaving = previousPage;
   function update() {
-    if (projectWindow.open) projectWindow.close();
-    if (recycle.open) recycle.close();
-    home.hidden = showProjects;
-    desktop.hidden = !showProjects;
-    if (showProjects) playLaptopMotion();
-    else playHomeMotion();
-    document.title = showProjects ? 'Projects | Armaan Khan' : 'Armaan Khan — Portfolio';
-    if (previousPage !== undefined || showProjects) {
-      const heading = $(showProjects ? '#projects-heading' : '#hero-name');
+    for (const dialog of [projectWindow, recycle, certificateWindow]) if (dialog.open) dialog.close();
+    home.hidden = page !== 'home';
+    desktop.hidden = page !== 'projects';
+    certificateView.hidden = page !== 'certificates';
+    if (page === 'projects') playLaptopMotion();
+    if (page === 'home') playHomeMotion();
+    document.title = { projects: 'Projects | Armaan Khan', certificates: 'Certificates | Armaan Khan', home: 'Armaan Khan — Portfolio' }[page];
+    if (leaving !== undefined || page !== 'home') {
+      const heading = $({ projects: '#projects-heading', certificates: '#certificates-view-heading', home: '#hero-name' }[page]);
       heading.focus({ preventScroll: true });
-      window.scrollTo(0, showProjects ? lastDesktopScroll : 0);
+      if (page === 'home' && leaving === 'certificates') $('.certificates').scrollIntoView({ block: 'start' });
+      else window.scrollTo(0, page === 'projects' ? lastDesktopScroll : 0);
     }
-    previousPage = showProjects;
+    previousPage = page;
   }
   if (document.startViewTransition && previousPage !== undefined && !reducedMotion.matches) {
     document.startViewTransition(update);
@@ -50,7 +56,7 @@ async function navigate(hash) {
   if (navigating) return;
   if (location.hash === hash) return;
   navigating = true;
-  if (hash === '#home') await closeLaptop();
+  if (hash === '#home' && previousPage === 'projects') await closeLaptop();
   history.pushState(null, '', hash);
   screenChange();
   navigating = false;
@@ -60,8 +66,75 @@ $('#open-projects').addEventListener('click', () => {
   navigate('#projects');
 });
 document.querySelectorAll('[data-home]').forEach(button => button.addEventListener('click', () => navigate('#home')));
+$('#open-certificates').addEventListener('click', () => navigate('#certificates'));
 window.addEventListener('popstate', screenChange);
 window.addEventListener('hashchange', screenChange);
+
+// Certificates on a clothesline. Each line sags in the middle; hangers follow the curve.
+function certificateCard(certificate) {
+  const card = element('div', '', 'cert');
+  card.style.setProperty('--c', certificate.color);
+  if (certificate.image) {
+    const image = element('img');
+    image.src = certificate.image;
+    image.alt = '';
+    image.loading = 'lazy';
+    card.append(image);
+    return card;
+  }
+  const inner = element('div', '', 'cert-in');
+  inner.append(
+    element('span', certificate.kind || 'Certificate', 'cert-k'),
+    element('span', 'this certifies that', 'cert-pre'),
+    element('span', 'Armaan Khan', 'cert-n'),
+    element('span', 'has completed', 'cert-pre'),
+    element('b', certificate.title, 'cert-t'),
+    element('span', [certificate.issuer, certificate.code].filter(Boolean).join(' · '), 'cert-i'),
+  );
+  card.append(inner, element('span', '', 'cert-seal'));
+  return card;
+}
+function clothesline(list, sag) {
+  const line = element('div', '', 'line');
+  line.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 100 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 2 Q 50 ${2 + sag * 2} 100 2" fill="none" stroke="#efe3c4" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>`);
+  const hangers = element('ul', '', 'hangers');
+  list.forEach((certificate, index) => {
+    const t = (index + .5) / list.length;
+    const item = element('li', '', 'hanger');
+    item.style.setProperty('--y', Math.round(10 + sag * 4 * t * (1 - t)) + 'px');
+    item.style.setProperty('--d', (index * -.9).toFixed(1) + 's');
+    item.style.setProperty('--w', list.length > 3 ? '21%' : '27%');
+    const button = element('button');
+    button.type = 'button';
+    button.setAttribute('aria-label', 'Open certificate: ' + certificate.title);
+    button.append(certificateCard(certificate));
+    button.addEventListener('click', () => openCertificate(certificate));
+    item.append(element('span', '', 'peg'), button, element('span', certificate.title, 'tag'));
+    hangers.append(item);
+  });
+  line.append(hangers);
+  return line;
+}
+function openCertificate(certificate) {
+  $('#certificate-frame').replaceChildren(certificateCard(certificate));
+  $('#certificate-title').textContent = certificate.title;
+  const details = [['Issuer', certificate.issuer], ['Code', certificate.code], ['Issued', certificate.date], ['ID', certificate.credentialId], ['Skills', certificate.skills?.join(', ')]];
+  $('#certificate-details').replaceChildren(...details.filter(([, value]) => value).flatMap(([label, value]) => [element('dt', label), element('dd', value)]));
+  const actions = [];
+  if (certificate.verify) actions.push(actionLink('Verify credential ↗', certificate.verify, 'primary'));
+  if (certificate.pdf) actions.push(actionLink('Open PDF ↗', certificate.pdf, certificate.verify ? 'secondary' : 'primary'));
+  $('#certificate-actions').replaceChildren(...actions);
+  certificateWindow.showModal();
+}
+$('#certificate-line').replaceWith(clothesline(certificates.slice(0, homeCount), 26));
+$('#certificate-count').textContent = certificates.length;
+$('#certificate-total').textContent = certificates.length;
+$('#open-certificates').hidden = certificates.length <= homeCount;
+const perLine = Math.ceil(certificates.length / Math.ceil(certificates.length / 4));
+for (let start = 0; start < certificates.length; start += perLine) {
+  $('#certificate-wall').append(clothesline(certificates.slice(start, start + perLine), 22));
+}
+
 screenChange();
 
 $('#project-count').textContent = projects.length;

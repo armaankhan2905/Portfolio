@@ -55,6 +55,15 @@
         <span class="project-preview" id="project-preview"></span>
       </button>
 
+      <section class="certificates" aria-labelledby="certificates-heading">
+        <div class="line-head">
+          <div><p class="hand-label">Hung up with pride</p><h2 id="certificates-heading">Certificates</h2></div>
+          <button class="pill" id="open-certificates" type="button" hidden>See all <span id="certificate-count"></span> <span aria-hidden="true">→</span></button>
+        </div>
+        <div class="line" id="certificate-line"></div>
+        <p class="hang-tag" aria-hidden="true">click one to open it ↑</p>
+      </section>
+
       <section class="resume" aria-labelledby="resume-heading">
         <div class="resume-header">
           <div><p class="hand-label">Curriculum Vitae</p><h2 id="resume-heading">Resume</h2><p>Unroll the scroll to read it, or view and download the PDF.</p></div>
@@ -103,6 +112,15 @@
         </div>
       </div>
     </section>
+
+    <section id="certificates-view" aria-labelledby="certificates-view-heading" hidden>
+      <div class="desktop-heading">
+        <button type="button" class="back" data-home><span aria-hidden="true">‹</span> Back to Desk</button>
+        <span class="workstation">🧺 <span id="certificate-total"></span> on the line</span>
+      </div>
+      <h1 id="certificates-view-heading" class="hand-title" tabindex="-1">Certificates</h1>
+      <div class="line-wall" id="certificate-wall"></div>
+    </section>
   </main>
   <footer class="wrap footer"><span>© 2026 Armaan Khan</span></footer>
 
@@ -126,6 +144,15 @@
       <ul id="dialog-tech" class="tech"></ul>
     </div>
     <div class="window-actions" id="window-actions"></div>
+  </dialog>
+  <dialog class="cert-dialog" id="certificate-dialog" aria-labelledby="certificate-title">
+    <button class="cert-x" type="button" data-close aria-label="Close certificate">×</button>
+    <div class="cert-frame" id="certificate-frame"></div>
+    <div class="cert-tag">
+      <h2 id="certificate-title"></h2>
+      <dl id="certificate-details"></dl>
+      <div class="cert-actions" id="certificate-actions"></div>
+    </div>
   </dialog>
   <dialog class="recycle retro-dialog" id="recycle" aria-labelledby="trash-heading">
     <div class="window-title"><strong id="trash-heading">🗑️ Recycle Bin</strong><button class="bevel close-icon" type="button" data-close aria-label="Close recycle bin">×</button></div>
