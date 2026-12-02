@@ -94,8 +94,8 @@ function certificateCard(certificate) {
   card.append(inner, element('span', '', 'cert-seal'));
   return card;
 }
-function clothesline(list, sag) {
-  const line = element('div', '', 'line');
+function clothesline(list, sag, scrolling = false) {
+  const line = element('div', '', scrolling ? 'line is-scroll' : 'line');
   line.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 100 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 2 Q 50 ${2 + sag * 2} 100 2" fill="none" stroke="#efe3c4" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>`);
   const hangers = element('ul', '', 'hangers');
   list.forEach((certificate, index) => {
@@ -103,7 +103,7 @@ function clothesline(list, sag) {
     const item = element('li', '', 'hanger');
     item.style.setProperty('--y', Math.round(10 + sag * 4 * t * (1 - t)) + 'px');
     item.style.setProperty('--d', (index * -.9).toFixed(1) + 's');
-    item.style.setProperty('--w', list.length > 3 ? '21%' : '27%');
+    if (!scrolling) item.style.setProperty('--w', list.length > 3 ? '21%' : '27%');
     const button = element('button');
     button.type = 'button';
     button.setAttribute('aria-label', 'Open certificate: ' + certificate.title);
@@ -141,11 +141,44 @@ for (const { label, items } of certificateGroups) {
   const heading = element('h2', label, 'line-label');
   heading.append(element('span', String(items.length), 'line-count'));
   group.append(heading);
-  const perLine = Math.ceil(items.length / Math.ceil(items.length / 4));
-  for (let start = 0; start < items.length; start += perLine) {
-    group.append(clothesline(items.slice(start, start + perLine), 22));
-  }
+  group.append(scrollingLine(label, clothesline(items, 22, true)));
   $('#certificate-wall').append(group);
+}
+
+// One sideways-scrolling line per group, with arrows and a hint that show only while there is more to see.
+function scrollingLine(label, line) {
+  const scroller = element('div', '', 'line-scroller');
+  const viewport = element('div', '', 'line-viewport');
+  viewport.tabIndex = 0;
+  viewport.setAttribute('role', 'region');
+  viewport.setAttribute('aria-label', label + ' certificates, scroll sideways for more');
+  viewport.append(line);
+  const arrow = (direction, text) => {
+    const button = element('button', text, 'line-arrow ' + direction);
+    button.type = 'button';
+    button.setAttribute('aria-label', (direction === 'prev' ? 'Previous ' : 'More ') + label.toLowerCase());
+    button.addEventListener('click', () => viewport.scrollBy({ left: (direction === 'prev' ? -1 : 1) * viewport.clientWidth * .8, behavior: reducedMotion.matches ? 'auto' : 'smooth' }));
+    return button;
+  };
+  const prev = arrow('prev', '‹');
+  const next = arrow('next', '›');
+  const hint = element('p', '', 'line-hint');
+  hint.setAttribute('aria-hidden', 'true');
+  function update() {
+    const max = viewport.scrollWidth - viewport.clientWidth;
+    const canLeft = viewport.scrollLeft > 4;
+    const canRight = viewport.scrollLeft < max - 4;
+    prev.hidden = !canLeft;
+    next.hidden = !canRight;
+    scroller.classList.toggle('can-left', canLeft);
+    scroller.classList.toggle('can-right', canRight);
+    hint.hidden = max <= 4;
+    hint.textContent = canRight ? 'scroll for more →' : '← scroll back';
+  }
+  viewport.addEventListener('scroll', update, { passive: true });
+  new ResizeObserver(update).observe(viewport);
+  scroller.append(prev, viewport, next, hint);
+  return scroller;
 }
 
 screenChange();

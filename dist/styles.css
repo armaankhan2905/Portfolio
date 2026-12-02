@@ -394,3 +394,32 @@ html:not(.js) .printer-paper { height: auto; }
   .hand-title { font-size: 36px; }
   #certificates-view { padding: 39px 0 90px; }
 }
+
+/* Full certificates view: each group hangs on one long line that scrolls sideways. */
+.line-scroller { --fade-l: 0px; --fade-r: 0px; position: relative; }
+.line-scroller.can-left { --fade-l: 48px; }
+.line-scroller.can-right { --fade-r: 48px; }
+.line-viewport { overflow-x: auto; overflow-y: hidden; padding: 22px 0 14px; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: #2b946a transparent;
+  -webkit-mask-image: linear-gradient(90deg,transparent 0,#000 var(--fade-l),#000 calc(100% - var(--fade-r)),transparent 100%);
+  mask-image: linear-gradient(90deg,transparent 0,#000 var(--fade-l),#000 calc(100% - var(--fade-r)),transparent 100%); }
+.line-viewport:focus-visible { outline: 3px solid #73e3ff; outline-offset: 2px; border-radius: 8px; }
+.line.is-scroll { width: max-content; min-width: 100%; margin: 0; }
+.line.is-scroll svg { display: block; left: 0; width: 100%; }
+.line.is-scroll .hangers { justify-content: flex-start; flex-wrap: nowrap; gap: 56px; padding: 0 40px; border-top: 0; }
+.line.is-scroll .hanger { flex: none; width: 260px; max-width: none; scroll-snap-align: center; }
+.line-arrow { position: absolute; z-index: 3; top: 42%; translate: 0 -50%; display: grid; place-items: center; width: 46px; height: 46px; padding: 0 0 3px; border: 0; border-radius: 50%; background: #fff7bf; color: var(--ink); font: 700 30px/1 var(--hand); box-shadow: 0 6px 14px #00271b90; transition: scale .15s; }
+.line-arrow:hover { scale: 1.1; }
+.line-arrow.prev { left: -8px; }
+.line-arrow.next { right: -8px; }
+.line-hint { margin: 4px 6px 0 0; text-align: right; font: 700 20px/1.2 var(--script); color: #ffe567; }
+@media (prefers-reduced-motion: no-preference) {
+  .line-scroller.can-right:not(.can-left) .line-arrow.next { animation: nudge 1.6s ease-in-out infinite; }
+}
+@keyframes nudge { 50% { translate: 5px -50%; } }
+@media (max-width: 590px) {
+  .line.is-scroll .hangers { gap: 34px; padding: 0 24px; }
+  .line.is-scroll .hanger { width: 200px; }
+  .line-arrow { width: 40px; height: 40px; font-size: 26px; }
+  .line-arrow.prev { left: -4px; }
+  .line-arrow.next { right: -4px; }
+}
