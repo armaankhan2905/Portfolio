@@ -33,6 +33,23 @@ export const certificates = [
     image: 'assets/certificates/build-with-bharat-5.webp',
   },
   {
+    title: 'From Tokens to Transformers',
+    issuer: 'IIT Guwahati · Unstop',
+    kind: 'Course',
+    date: '16 Nov 2026',
+    skills: ['Generative AI', 'Large language models'],
+    color: '#1d4f8c',
+    image: 'assets/certificates/tokens-to-transformers.webp',
+  },
+  {
+    title: 'Omnirush Agentic Buildathon 2026',
+    issuer: 'Omnirush · Unstop',
+    kind: 'Hackathon',
+    date: '5 Nov 2026',
+    color: '#6a3fe0',
+    image: 'assets/certificates/omnirush-buildathon-2026.webp',
+  },
+  {
     title: 'Graviton Hackathon 2026',
     issuer: 'CGC University, Mohali',
     kind: 'Hackathon',
