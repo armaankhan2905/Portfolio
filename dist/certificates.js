@@ -59,6 +59,14 @@ export const certificates = [
     image: 'assets/certificates/graviton-2026.webp',
   },
   {
+    title: 'PECathon 2026',
+    issuer: 'PECFEST LOCUS 2026',
+    kind: 'Hackathon',
+    date: '30 Oct – 1 Nov 2026',
+    color: '#b8913f',
+    image: 'assets/certificates/pecathon-2026.webp',
+  },
+  {
     title: 'NexHack 2.0',
     issuer: 'NexVerse IITM, Janakpuri',
     kind: 'Hackathon',
