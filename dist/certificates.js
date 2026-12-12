@@ -13,7 +13,7 @@
 //   pdf                path or URL to the original PDF (optional)
 //   verify             public verification URL (optional)
 export const certificates = [
-  // Most recently received first (new certificates go at the top). Hackathon certificates are scans; the rest come from LinkedIn › Licenses & certifications.
+  // Hackathons first in the chosen order, then certifications and courses. New certificates go at the top of their group.
   {
     title: 'PECathon 2026',
     issuer: 'PECFEST LOCUS 2026',
@@ -21,41 +21,6 @@ export const certificates = [
     date: '30 Oct – 1 Nov 2026',
     color: '#b8913f',
     image: 'assets/certificates/pecathon-2026.webp',
-  },
-  {
-    title: 'Synapase 3.0',
-    issuer: 'Kalindi College, University of Delhi · Unstop',
-    kind: 'Hackathon',
-    date: '28 Nov 2026',
-    team: 'OverCooked Brains',
-    color: '#2f5f9e',
-    image: 'assets/certificates/synapase-3.webp',
-  },
-  {
-    title: 'Build With Bharat 5.0',
-    issuer: 'Codeverse · Unstop',
-    kind: 'Hackathon',
-    date: '21 Nov 2026',
-    team: 'Hackstreet Boys',
-    color: '#3a7bd5',
-    image: 'assets/certificates/build-with-bharat-5.webp',
-  },
-  {
-    title: 'From Tokens to Transformers',
-    issuer: 'IIT Guwahati · Unstop',
-    kind: 'Course',
-    date: '16 Nov 2026',
-    skills: ['Generative AI', 'Large language models'],
-    color: '#1d4f8c',
-    image: 'assets/certificates/tokens-to-transformers.webp',
-  },
-  {
-    title: 'Omnirush Agentic Buildathon 2026',
-    issuer: 'Omnirush · Unstop',
-    kind: 'Hackathon',
-    date: '5 Nov 2026',
-    color: '#6a3fe0',
-    image: 'assets/certificates/omnirush-buildathon-2026.webp',
   },
   {
     title: 'Graviton Hackathon 2026',
@@ -67,12 +32,47 @@ export const certificates = [
     image: 'assets/certificates/graviton-2026.webp',
   },
   {
+    title: 'Omnirush Agentic Buildathon 2026',
+    issuer: 'Omnirush · Unstop',
+    kind: 'Hackathon',
+    date: '5 Nov 2026',
+    color: '#6a3fe0',
+    image: 'assets/certificates/omnirush-buildathon-2026.webp',
+  },
+  {
+    title: 'Build With Bharat 5.0',
+    issuer: 'Codeverse · Unstop',
+    kind: 'Hackathon',
+    date: '21 Nov 2026',
+    team: 'Hackstreet Boys',
+    color: '#3a7bd5',
+    image: 'assets/certificates/build-with-bharat-5.webp',
+  },
+  {
+    title: 'Synapase 3.0',
+    issuer: 'Kalindi College, University of Delhi · Unstop',
+    kind: 'Hackathon',
+    date: '28 Nov 2026',
+    team: 'OverCooked Brains',
+    color: '#2f5f9e',
+    image: 'assets/certificates/synapase-3.webp',
+  },
+  {
     title: 'NexHack 2.0',
     issuer: 'NexVerse IITM, Janakpuri',
     kind: 'Hackathon',
     date: '5 Sep 2026',
     color: '#7b4fd6',
     image: 'assets/certificates/nexhack-2.webp',
+  },
+  {
+    title: 'From Tokens to Transformers',
+    issuer: 'IIT Guwahati · Unstop',
+    kind: 'Course',
+    date: '16 Nov 2026',
+    skills: ['Generative AI', 'Large language models'],
+    color: '#1d4f8c',
+    image: 'assets/certificates/tokens-to-transformers.webp',
   },
   {
     title: 'Azure Data Fundamentals',
