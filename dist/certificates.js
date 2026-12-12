@@ -13,7 +13,15 @@
 //   pdf                path or URL to the original PDF (optional)
 //   verify             public verification URL (optional)
 export const certificates = [
-  // Newest first. Hackathon certificates are scans; the rest come from LinkedIn › Licenses & certifications.
+  // Most recently received first (new certificates go at the top). Hackathon certificates are scans; the rest come from LinkedIn › Licenses & certifications.
+  {
+    title: 'PECathon 2026',
+    issuer: 'PECFEST LOCUS 2026',
+    kind: 'Hackathon',
+    date: '30 Oct – 1 Nov 2026',
+    color: '#b8913f',
+    image: 'assets/certificates/pecathon-2026.webp',
+  },
   {
     title: 'Synapase 3.0',
     issuer: 'Kalindi College, University of Delhi · Unstop',
@@ -57,14 +65,6 @@ export const certificates = [
     team: 'The Cupids',
     color: '#8e4a8a',
     image: 'assets/certificates/graviton-2026.webp',
-  },
-  {
-    title: 'PECathon 2026',
-    issuer: 'PECFEST LOCUS 2026',
-    kind: 'Hackathon',
-    date: '30 Oct – 1 Nov 2026',
-    color: '#b8913f',
-    image: 'assets/certificates/pecathon-2026.webp',
   },
   {
     title: 'NexHack 2.0',
