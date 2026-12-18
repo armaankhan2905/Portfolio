@@ -15,6 +15,13 @@
 export const certificates = [
   // Hackathons first in the chosen order, then certifications and courses. New certificates go at the top of their group.
   {
+    title: 'Digital Campus 2.0 on Google Cloud',
+    issuer: '#HackSprint · Google Cloud × Chitkara University',
+    kind: 'Hackathon',
+    color: '#4285f4',
+    image: 'assets/certificates/digital-campus-2-google-cloud.webp',
+  },
+  {
     title: 'PECathon 2026',
     issuer: 'PECFEST LOCUS 2026',
     kind: 'Hackathon',
