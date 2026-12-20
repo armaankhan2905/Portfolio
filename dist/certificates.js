@@ -73,6 +73,14 @@ export const certificates = [
     image: 'assets/certificates/nexhack-2.webp',
   },
   {
+    title: 'Hack Helix 2026',
+    issuer: 'Thapar Institute of Engineering and Technology',
+    kind: 'Hackathon',
+    team: 'OOPtimal Minds',
+    color: '#c9a227',
+    image: 'assets/certificates/hack-helix-2026.webp',
+  },
+  {
     title: 'From Tokens to Transformers',
     issuer: 'IIT Guwahati · Unstop',
     kind: 'Course',
