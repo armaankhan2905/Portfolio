@@ -76,6 +76,7 @@ export const certificates = [
     title: 'Hack Helix 2026',
     issuer: 'Thapar Institute of Engineering and Technology',
     kind: 'Hackathon',
+    date: '18 Apr 2026',
     team: 'OOPtimal Minds',
     color: '#c9a227',
     image: 'assets/certificates/hack-helix-2026.webp',
