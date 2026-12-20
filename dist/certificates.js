@@ -7,6 +7,7 @@
 //   date               e.g. 'Mar 2025' (optional)
 //   credentialId       (optional)
 //   team               hackathon team name (optional)
+//   result             placing, highlighted in the note, e.g. 'Top 10 team' (optional)
 //   skills             list of short skill names (optional)
 //   color              accent for the drawn card, peg tag and frame
 //   image              path to a scan or screenshot in assets/certificates/ (optional; a drawn card is shown until added)
@@ -18,6 +19,8 @@ export const certificates = [
     title: 'Digital Campus 2.0 on Google Cloud',
     issuer: '#HackSprint · Google Cloud × Chitkara University',
     kind: 'Hackathon',
+    result: 'Top 10 team',
+    team: 'PowerRangers',
     color: '#4285f4',
     image: 'assets/certificates/digital-campus-2-google-cloud.webp',
   },
@@ -25,6 +28,7 @@ export const certificates = [
     title: 'PECathon 2026',
     issuer: 'PECFEST LOCUS 2026',
     kind: 'Hackathon',
+    result: 'Top 40 team',
     date: '30 Oct – 1 Nov 2026',
     color: '#b8913f',
     image: 'assets/certificates/pecathon-2026.webp',

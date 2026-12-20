@@ -366,6 +366,7 @@ html:not(.js) .printer-paper { height: auto; }
 .cert-tag dl { display: grid; grid-template-columns: max-content 1fr; gap: 0 12px; margin: 0 0 16px; font: 600 18px/30px var(--hand); }
 .cert-tag dt { color: #64748b; }
 .cert-tag dd { margin: 0; }
+.cert-tag .cert-result { justify-self: start; padding: 0 9px; border-radius: 3px; background: #ffe567; }
 .cert-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .cert-actions:empty { display: none; }
 .cert-x { position: absolute; top: -16px; right: -10px; z-index: 3; width: 38px; height: 38px; border-radius: 50%; border: 0; background: #fff4be; color: var(--ink); font: 700 22px/1 var(--hand); box-shadow: 0 4px 10px #0007; }

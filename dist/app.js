@@ -118,8 +118,8 @@ function clothesline(list, sag, scrolling = false) {
 function openCertificate(certificate) {
   $('#certificate-frame').replaceChildren(certificateCard(certificate));
   $('#certificate-title').textContent = certificate.title;
-  const details = [['Issuer', certificate.issuer], ['Team', certificate.team], ['Code', certificate.code], ['Issued', certificate.date], ['ID', certificate.credentialId], ['Skills', certificate.skills?.join(', ')]];
-  $('#certificate-details').replaceChildren(...details.filter(([, value]) => value).flatMap(([label, value]) => [element('dt', label), element('dd', value)]));
+  const details = [['Result', certificate.result], ['Issuer', certificate.issuer], ['Team', certificate.team], ['Code', certificate.code], ['Issued', certificate.date], ['ID', certificate.credentialId], ['Skills', certificate.skills?.join(', ')]];
+  $('#certificate-details').replaceChildren(...details.filter(([, value]) => value).flatMap(([label, value]) => [element('dt', label), element('dd', value, label === 'Result' ? 'cert-result' : '')]));
   const actions = [];
   if (certificate.verify) actions.push(actionLink('Verify credential ↗', certificate.verify, 'primary'));
   if (certificate.pdf) actions.push(actionLink('Open PDF ↗', certificate.pdf, certificate.verify ? 'secondary' : 'primary'));
