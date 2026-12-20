@@ -123,6 +123,7 @@ export const certificates = [
     credentialId: 'wBMXG-2FMV',
     skills: ['Microsoft Azure', 'NoSQL'],
     color: '#1f9c72',
+    image: 'assets/certificates/azure-data-fundamentals.webp',
     verify: 'https://www.certiport.com/portal/pages/credentialverification.aspx?code=wBMXG-2FMV',
   },
   {
@@ -130,18 +131,22 @@ export const certificates = [
     issuer: 'Coursera · University of Maryland',
     kind: 'Course',
     date: 'Aug 2026',
-    credentialId: 'CO542N1Z9NQ3',
+    credentialId: 'CO542NI79NQ3',
     skills: ['Cybersecurity'],
     color: '#d9536d',
+    image: 'assets/certificates/cybersecurity-for-everyone.webp',
+    verify: 'https://www.coursera.org/verify/CO542NI79NQ3',
   },
   {
     title: 'Azure AI Fundamentals',
     issuer: 'Microsoft',
     kind: 'Course',
     date: 'Nov 2025',
-    credentialId: 'CPGC-uICL',
+    credentialId: 'CPGC-uTCL',
     skills: ['Artificial Intelligence (AI)'],
     color: '#2f8fd0',
+    image: 'assets/certificates/azure-ai-fundamentals.webp',
+    verify: 'https://www.certiport.com/portal/pages/credentialverification.aspx?code=CPGC-uTCL',
   },
   {
     title: 'Python Fundamentals',
@@ -150,6 +155,7 @@ export const certificates = [
     date: 'Oct 2025',
     skills: ['Python'],
     color: '#d8962a',
+    image: 'assets/certificates/python-fundamentals.webp',
   },
 ];
 
