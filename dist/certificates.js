@@ -28,6 +28,7 @@ export const certificates = [
     title: 'The Builder’s Theory 1.0',
     issuer: 'Nexara AI Club, Chitkara University × Hacker Cult',
     kind: 'Hackathon',
+    date: '25 Dec 2026',
     team: 'OverCooked Brains',
     color: '#c99a3a',
     image: 'assets/certificates/builders-theory-1.webp',
