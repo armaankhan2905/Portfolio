@@ -21,6 +21,7 @@ export const certificates = [
     kind: 'Hackathon',
     result: 'Top 10 team',
     team: 'PowerRangers',
+    date: '18 Dec 2026',
     color: '#4285f4',
     image: 'assets/certificates/digital-campus-2-google-cloud.webp',
   },
